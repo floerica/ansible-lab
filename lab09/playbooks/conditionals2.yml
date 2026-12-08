@@ -1,0 +1,13 @@
+- hosts: managednodes
+  become: true
+  gather_facts: true
+  tasks:
+    - name: check group
+      ansible.builtin.debug:
+        msg: System {{ inventory_hostname }} is in group conditionals 
+      when: "'conditionals' in group_names"
+
+    - name: not in group
+      ansible.builtin.debug:
+        msg: System {{ inventory_hostname }} is not in group conditionals 
+      when: "not 'conditionals' in group_names"
