@@ -1,0 +1,7 @@
+---
+- name: playbook to call neuerolle
+  hosts: all
+  become: true
+  gather_facts: true
+  roles:
+    - neuerolle
