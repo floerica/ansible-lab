@@ -2,12 +2,12 @@
 - hosts: all
   gather_facts: true
   tasks:
-    - name: print something if member of database
+    - name: "print something if member of database (fails if a group does not exist)"
       ansible.builtin.debug:
         msg: "this is printed as {{ inventory_hostname }} is member of the database group"
       when: inventory_hostname in groups["database"]
 
-    - name: print something if not member of database
+    - name: "print something if not member of database (will work also if group doesnt exist)"
       ansible.builtin.debug:
         msg: "this host {{ inventory_hostname}} is not member of the database group"
       when: "not 'database' in group_names"
