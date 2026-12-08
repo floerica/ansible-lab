@@ -1,0 +1,12 @@
+- name: Install database server depending on available memory
+  hosts: database
+  become: true
+  gather_facts: true
+  
+
+  tasks:
+    - name: Install SQLite when physical memory exceeds 2 GB
+      ansible.builtin.package:
+        name: sqlite
+        state: present
+      when: ansible_memtotal_mb > 2048
